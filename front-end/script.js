@@ -1301,6 +1301,7 @@ function resetarVisibilidadeSenhas() {
 
         if (campo) campo.type = "password";
         botao.setAttribute("aria-pressed", "false");
+        // Senha oculta: mostra olho aberto, esconde olho fechado
         if (iconeAberto) iconeAberto.style.display = "inline";
         if (iconeFechado) iconeFechado.style.display = "none";
     });
@@ -1318,8 +1319,11 @@ document.querySelectorAll(".btn-toggle-senha").forEach((botao) => {
 
         const iconeAberto = botao.querySelector(".icone-olho-aberto");
         const iconeFechado = botao.querySelector(".icone-olho-fechado");
-        if (iconeAberto) iconeAberto.style.display = estaVisivel ? "inline" : "none";
-        if (iconeFechado) iconeFechado.style.display = estaVisivel ? "none" : "inline";
+
+        // Se agora está visível (!estaVisivel? Não: aqui já invertemos campo.type)
+        const agoraVisivel = campo.type === "text";
+        if (iconeAberto) iconeAberto.style.display = agoraVisivel ? "inline" : "none";
+        if (iconeFechado) iconeFechado.style.display = agoraVisivel ? "none" : "inline";
     });
 });
 
