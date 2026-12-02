@@ -352,16 +352,20 @@ function atualizarBotoes() {
     const termosAceitos = checkboxTermos ? checkboxTermos.checked : false;
     
     // Configurações básicas de outros botões
-    // O botão de login agora também exige 'termosAceitos'
     const btnLoginEl = porId("btn-login");
     if (btnLoginEl) {
         btnLoginEl.disabled = bloqueado || !estado.sessaoConhecida || !termosAceitos;
     }
 
+    // 👇 SUBSTITUIU AQUI PARA O CADASTRO 👇
+    const checkboxTermosCadastro = porId("aceite-termos-cadastro");
+    const termosCadastroAceitos = checkboxTermosCadastro ? checkboxTermosCadastro.checked : false;
+
     const btnCadastrarEl = porId("btn-cadastrar");
     if (btnCadastrarEl) {
-        btnCadastrarEl.disabled = bloqueado || !estado.sessaoConhecida;
+        btnCadastrarEl.disabled = bloqueado || !estado.sessaoConhecida || !termosCadastroAceitos;
     }
+    // 👆 ATÉ AQUI 👆
     
     ["btn-primeiro-acesso", "btn-voltar-login", "btn-esqueceu-senha",
         "btn-voltar-login-recuperar", "btn-enviar-recuperacao", "btn-enviar-nova-senha",
@@ -973,7 +977,7 @@ if (btnCadastrar) {
             }
             if (!senha || senha.trim().length < 8 || senha.length > 128) {
                 destacarErro("cadastro-senha");
-                throw new Error("A senha precisa ter entre 8 e 128 caracteres.");
+                throw new Error("A senha precisa ter no minimo 8 caracteres.");
             }
             if (aceiteTermos && !aceiteTermos.checked) {
                 throw new Error("Você precisa ler e aceitar os Termos de Segurança e Uso de Dados Biométricos.");
@@ -1231,13 +1235,19 @@ if (btnAtalhoTeste) {
 }
 
 
-// Ouve alterações no checkbox de termos da tela de login para habilitar/desativar o botão Entrar
-const checkboxTermosLogin = porId("aceite-termos-login");
-if (checkboxTermosLogin) {
-    checkboxTermosLogin.addEventListener("change", () => {
+// Ouve alterações no checkbox de termos da tela de cadastro para habilitar/desativar o botão Continuar
+const checkboxTermosCadastro = porId("aceite-termos-cadastro");
+if (checkboxTermosCadastro) {
+    checkboxTermosCadastro.addEventListener("change", () => {
+        if (checkboxTermosCadastro.checked) {
+            checkboxTermosCadastro.style.borderColor = "";
+        }
         atualizarBotoes();
     });
 }
+
+
+
 
 
 /* =================================================================
@@ -1323,29 +1333,27 @@ document.querySelectorAll(".btn-toggle-senha").forEach((botao) => {
 void executar("mensagem-login", async () => {
     verificarConsentimentoCookies();
 
-    // Enquanto o servidor responde, mantém as ações bloqueadas.
     estado.sessaoConhecida = false;
     estado.historicoCarregado = false;
     atualizarBotoes();
 
-    const retorno = await api("/sessao");
+    try {
+        const retorno = await api("/sessao");
+        estado.aluno = retorno.aluno || null;
 
-    // A função api atualiza o token CSRF com a resposta do servidor.
-    estado.aluno = retorno.aluno || null;
-    estado.sessaoConhecida = true;
-
-    if (tokenRecuperacao) {
-        // Guarda o token na memória e remove-o da barra de endereço.
-        window.history.replaceState({}, document.title, window.location.pathname);
-        mostrarTela("tela-redefinir-senha");
-    } else if (estado.aluno) {
-        await irParaConta();
-    } else {
-        estado.historico = [];
-        estado.hoje = null;
-        estado.historicoCarregado = true;
-        mostrarTela("tela-login");
+        if (tokenRecuperacao) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+            mostrarTela("tela-redefinir-senha");
+        } else if (estado.aluno) {
+            await irParaConta();
+        } else {
+            estado.historico = [];
+            estado.hoje = null;
+            estado.historicoCarregado = true;
+            mostrarTela("tela-login");
+        }
+    } finally {
+        estado.sessaoConhecida = true;
+        atualizarBotoes();
     }
-
-    atualizarBotoes();
 });
