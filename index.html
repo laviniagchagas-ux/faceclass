@@ -77,19 +77,6 @@
         </button>
         
 
-        <!-- 👇 COLOQUE O CHECKBOX DOS TERMOS AQUI DENTRO, LOGO ABAIXO DO ENTRAR 👇 -->
-        <div class="campo" style="margin-top: 15px;">
-            <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 0.85rem;">
-                <input type="checkbox" id="aceite-termos-login" style="width: auto; margin-top: 3px;">
-                <span>
-                    Li e concordo com os 
-                    <a href="#" id="link-abrir-termos" style="text-decoration: underline;">
-                        Termos de Segurança e Uso de Dados Biométricos (LGPD)
-                    </a>.
-                </span>
-            </label>
-        </div>
-        <!-- 👆 FIM DO BLOCO 👆 -->
 
         <p id="mensagem-login" class="mensagem" role="status" aria-live="polite"></p>
 
@@ -204,7 +191,7 @@
                             id="cadastro-senha"
                             placeholder="Crie uma senha com pelo menos 8 caracteres"
                             minlength="8"
-                            maxlength="128"
+                            maxlength="999999"
                             autocomplete="new-password"
                             style="width: 100%; padding-right: 42px;"
                         >
@@ -289,6 +276,20 @@
 
                 </div>
 
+                <!-- botao de politica de privaidade -->
+                <div class="campo" style="margin-top: 15px;">
+                    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 0.85rem;">
+                        <input type="checkbox" id="aceite-termos-cadastro" style="width: auto; margin-top: 3px;">
+                        <span>
+                            Li e concordo com os 
+                            <a href="#" id="link-abrir-termos" style="text-decoration: underline;">
+                                Termos de Segurança e Uso de Dados Biométricos (LGPD)
+                            </a>.
+                        </span>
+                    </label>
+                </div>
+                <!-- botao de politica de privaidade -->
+
 
                 <button
                     id="btn-cadastrar"
@@ -306,6 +307,7 @@
                 ></p>
 
 
+
                 <div class="opcoes">
 
                     <button id="btn-voltar-login" class="botao-secundario">
@@ -313,6 +315,8 @@
                     </button>
 
                 </div>
+
+                
 
             </div>
 
@@ -701,7 +705,7 @@
 
         <!-- Biblioteca de Inteligência Artificial para Detecção Real de Rosto -->
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/face_detection.js" crossorigin="anonymous"></script>
-    <script src="front-end/script.js"></script>
+
 
     </body>
 
